@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Document</title>
+   <!-- <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>  -->
+
+   <link rel="stylesheet" href="./style.css">
+   <link rel="stylesheet" href="./output.css">
+
+</head>
+
+<body>
+   <div x-data="{'darkMode': false}" x-init="
+                  darkMode = JSON.parse(localStorage.getItem('darkMode'));
+                  $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))">
+      <div :class="{'dark': darkMode === true}">
+         <div class="min-h-screen text-gray-800 bg-white dark:bg-gray-800 dark:text-gray-100">
+            <div class="flex flex-col space-y-1 mx-auto max-w-[1920px] pt-6">
+               <div class="fixed left-2 z-30 flex translate-y-24 justify-end items-center space-x-2">
+                  <span class="text-sm text-gray-300 dark:text-gray-200"></span>
+                  <label for="toggle"
+                     class="w-9 h-5 flex items-center bg-gray-300 rounded-full p-1 cursor-pointer duration-300 ease-in-out dark:bg-gray-400">
+                     <div
+                        class="toggle-dot bg-white px-2 w-4 h-4 rounded-full shadow-md transform duration-300 ease-in-out dark:translate-x-3">
+                     </div>
+                  </label>
+                  <span class="text-sm text-gray-400 dark:text-white"></span>
+                  <input id="toggle" type="checkbox" class="hidden" :value="darkMode" @change="darkMode = !darkMode">
+               </div>
+
+
+
+               <div x-data="{navOpen: false, scrolledFromTop: false}"
+                  x-init="window.pageYOffset >= 50 ? scrolledFromTop = true : scrolledFromTop = false"
+                  @scroll.window="window.pageYOffset >= 50 ? scrolledFromTop = true : scrolledFromTop = false" :class="{
+                  'overflow-hidden': navOpen,
+                  'overflow-scroll': !navOpen
+                  }">
+                  <header class="
+            fixed
+            max-w-[1920px]
+            left-0
+            right-0
+            top-0
+            mx-auto
+            w-full
+            bg-[#1d1d1d]
+            z-20
+            flex
+            justify-between
+            items-center
+            px-4
+            md:px-12
+            transition-all
+            duration-200
+            h-24
+         " :class="{'h-24': !scrolledFromTop, 'h-14': scrolledFromTop}">
+                     <a href="#">
+                        <img src="img/Logo.png" alt="Logo"
+                           class="h-12 ml-0 md:ml-32 transform origin-left transition duration-200"
+                           :class="{'scale-100': !scrolledFromTop, 'scale-75': scrolledFromTop}" />
+                     </a>
+                     <nav class="mr-0 md:mr-44">
+                        <button class="md:hidden" @click="navOpen = !navOpen">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none"
+                              viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                 d="M4 6h16M4 12h16M4 18h16" />
+                           </svg>
+                        </button>
+                        <ul class="
+                  fixed
+                  left-0
+                  right-0
+                  min-h-screen
+                  px-4
+                  z-20
+                  pt-28
+                  space-y-4
+                  bg-[#1d1d1d]
+                  text-white
+                  transform
+                  transition
+                  duration-300
+                  translate-x-full
+                  md:relative md:flex md:space-x-6 md:min-h-0 md:px-0 md:py-0 md:space-y-0 md:translate-x-0
+               " :class="{'translate-x-full': !navOpen}" :class="{'translate-x-0': navOpen}">
+                           <li class="">
+                              <a href="#home" @click="navOpen = false">РАБОТЫ</a>
+                           </li>
+                           <li class="">
+                              <a href="#features" @click="navOpen = false">Features</a>
+                           </li>
+                           <li>
+                              <a href="#about" @click="navOpen = false">About</a>
+                           </li>
+                           <li>
+                              <a href="#contact" @click="navOpen = false">Contact</a>
+                           </li>
+                           <div x-data="{ isOpen: false,}" class="relative w-fit"
+                              x-on:keydown.esc.window="isOpen = false">
+                              <!-- Toggle Button -->
+                              <button type="button" x-on:click="isOpen = ! isOpen" class="#">
+                                 Страницы
+                              </button>
+                              <!-- Dropdown Menu -->
+                              <div x-cloak x-show="isOpen || openedWithKeyboard" x-transition-52
+                                 x-trap="openedWithKeyboard"
+                                 x-on:click.outside="isOpen = false, openedWithKeyboard = false"
+                                 x-on:keydown.down.prevent="$focus.wrap().next()"
+                                 x-on:keydown.up.prevent="$focus.wrap().previous()" class="#">
+                                 <div class="absolute left-0 z-50 space-y-4 px-6 bg-gray-900 top-9">
+                                    <li><a href="index.html">Главная</a></li>
+                                    <li><a href="index1.html">Внутренняя</a></li>
+                                    <li><a href="index2.html">Поставки</a></li>
+                                 </div>
+                              </div>
+                           </div>
+                        </ul>
+                     </nav>
+                  </header>
+               </div>
+            </div>
+
+            <section id="features" class="min-h-screen max-w-[1920px] mx-auto">
+               <a href="#">
+                  <div class="bg-cover bg-no-repeat bg-center min-h-[904px]  max-w-[1920px] aspect-video" style="background-image: url(img/bg.png)"></div>
+               </a>
+               <div class="container">
+                  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsa qui explicabo expedita cumque
+                     laboriosam repellat libero consequuntur, magnam rem cupiditate asperiores quaerat nam commodi
+                     ratione
+                     quam doloremque soluta saepe. Dolore nam accusamus aliquid, distinctio odio aliquam a saepe ad
+                     culpa
+                     sed quas deleniti necessitatibus est beatae porro laboriosam veniam non delectus ut officia maxime
+                     accusantium, dignissimos perspiciatis eveniet. Rem, delectus assumenda. Corrupti, eos. Atque
+                     excepturi
+                     architecto odio maiores cum, labore ab explicabo ducimus suscipit eum at quasi quis veritatis
+                     recusandae? Eaque animi mollitia aspernatur omnis similique quidem modi ad tempore fuga totam.
+                     Facilis
+                     atque accusamus molestiae odio dicta, praesentium nulla, suscipit dolore itaque voluptate alias
+                     distinctio veritatis quo, omnis iste at officia cupiditate soluta repellat amet tenetur! Tempore
+                     quas
+                     autem laudantium adipisci perferendis provident impedit beatae obcaecati, officia quibusdam
+                     eligendi
+                     error tempora aliquid sed quia quod atque et illo numquam ipsam asperiores! Nam, consectetur
+                     placeat?
+                     Ducimus modi quisquam, laborum obcaecati cum suscipit, rerum soluta impedit dignissimos voluptates
+                     iure nihil voluptate. Deserunt, rerum optio. Impedit quam, fugit sed a repellendus perferendis
+                     ipsam
+                     libero. Velit distinctio quam omnis totam, consectetur aliquam explicabo nemo architecto dolorum.
+                     Ut
+                     temporibus, illo suscipit ipsa odio repudiandae perspiciatis sed consectetur explicabo expedita,
+                     odit
+                     laboriosam voluptatibus labore similique cumque et dolores maiores vero! At corrupti est veniam,
+                     illo
+                     nihil similique quod. Rerum perspiciatis officia debitis et omnis neque explicabo placeat numquam
+                     molestias earum magni vel tempora eius alias, reiciendis aspernatur, amet nesciunt facere
+                     recusandae.
+                     Sint ab ducimus necessitatibus dolorem magnam velit ut consequatur obcaecati adipisci architecto
+                     eum
+                     nihil quibusdam, et molestias fugit rem? In labore ratione culpa itaque, laudantium debitis tempora
+                     deserunt at fugit impedit, atque mollitia! Aspernatur sit quod quasi architecto cupiditate alias a
+                     odit. Unde doloremque pariatur sequi eaque? Accusantium nemo consequuntur sapiente perspiciatis
+                     repellendus? Commodi illum vel, magnam ipsa accusantium reiciendis eveniet consequatur numquam ad?
+                     Dolore consequatur modi architecto aut dolorum qui magnam voluptatem ipsam, adipisci laboriosam
+                     molestiae voluptatibus alias magni, culpa quo animi? Deleniti sed in necessitatibus officia veniam
+                     iure odio odit ipsa. Corporis nisi in modi est itaque! Fugiat omnis eligendi enim repellat atque
+                     natus
+                     necessitatibus error similique, quos doloribus perspiciatis voluptate tempore, libero dolorum
+                     sequi.
+                     Recusandae quaerat beatae, vitae pariatur tempore aut, mollitia numquam ipsa officia, fugiat
+                     facilis
+                     ea corporis! Laboriosam doloremque quo deleniti voluptas magni molestias. Autem tempore quae ipsum
+                     ab
+                     ut vero exercitationem quos et dolorem error, maiores fuga voluptas, nihil nulla cum laboriosam,
+                     facilis atque unde quidem consequatur excepturi aspernatur odio velit quasi. Nulla ad, consequatur
+                     obcaecati magnam laudantium perferendis explicabo distinctio sed doloremque magni consectetur
+                     dolore!
+                     Velit modi magnam obcaecati, aperiam facilis eum vel nulla. Corporis, sunt magnam ab, voluptas
+                     blanditiis, voluptates numquam dolorem ducimus maiores ratione quos repellat unde culpa similique!
+                     Dolorum voluptate doloremque minus repellat animi aspernatur nulla quos quisquam repellendus iusto
+                     neque, excepturi vero sit deleniti accusamus, distinctio beatae, qui necessitatibus magnam
+                     consequuntur omnis at officiis ducimus cum! Sapiente, repudiandae. Aliquam harum minus esse earum
+                     laboriosam magnam eum ullam qui rerum molestiae libero deleniti minima ipsum id dolor, quis, autem
+                     veniam fuga tenetur beatae quia. Reprehenderit harum tempora hic perspiciatis, officia voluptates
+                     ipsam eius laudantium quisquam recusandae impedit repudiandae quae aperiam illum natus eligendi.
+                     Sunt,
+                     eos vero possimus illo mollitia illum dignissimos sint dicta, saepe alias aliquam optio numquam,
+                     blanditiis at incidunt officiis aspernatur ea? Natus dignissimos architecto deleniti, ratione
+                     recusandae in quasi cum qui non excepturi, ad magnam deserunt.</p>
+               </div>
+            </section>
+            </section>
+            <section id="about" class="min-h-screen bg-[#1d1d1d] text-center">Привет</section>
+            <section id="contact" class="min-h-screen bg-yellow-500">Multi ani!</section>
+
+            <p class="py-48 font-sans">Lorem</p>
+            <script src="./cdn.min.js"></script>
+            <script src="./menu.js"></script>
+         </div>
+</body>
+
+</html>

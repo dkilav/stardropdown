@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --font-sans: "HelveticaNeueCyr", sans-serif;
+}
+
+@layer components {
+  .container{
+    @apply max-w-[1186px]
+  }
+}
